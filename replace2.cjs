@@ -1,0 +1,1 @@
+const fs = require('fs'); function fix(file) { const data = JSON.parse(fs.readFileSync(file, 'utf8')); data.forEach(t => { if (t.nome === 'Laguna FC') t.escudo = '/Laguna FC Modernizado.jpg'; }); fs.writeFileSync(file, JSON.stringify(data, null, 2)); } fix('public/Default DB.json'); fix('Databases/Default DB.json');

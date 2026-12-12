@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roadmap de Engenharia Enterprise &amp; Agêntica</title>
+    <style>
+        :root {
+            --bg-color: #0a0a0c;
+            --card-bg: #121216;
+            --text-color: #e4e4e7;
+            --accent-color: #8b5cf6;
+            --border-color: #27272a;
+            --muted-text: #a1a1aa;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #a78bfa, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--muted-text);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .phase {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .phase-title {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            margin-top: 0;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .task-list {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0 0 0;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(39, 39, 42, 0.5);
+        }
+
+        .task-item:last-child {
+            border-bottom: none;
+        }
+
+        input[type="checkbox"] {
+            margin-top: 0.3rem;
+            margin-right: 1rem;
+            width: 1.2rem;
+            height: 1.2rem;
+            accent-color: var(--accent-color);
+            cursor: pointer;
+        }
+
+        .task-content {
+            flex: 1;
+        }
+
+        .task-name {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .task-desc {
+            font-size: 0.9rem;
+            color: var(--muted-text);
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 9999px;
+            background-color: #2e1065;
+            color: #c084fc;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Roadmap de Engenharia Enterprise</h1>
+    <p class="subtitle">Estratégia de Especificação e Arquitetura Modular Guiada por IA</p>
+
+    <div class="phase">
+        <div class="phase-title">
+            <span>Fase 1: Arquitetura Back-end Corporativa</span>
+            <span class="badge">NestJS &amp; FastAPI</span>
+        </div>
+        <ul class="task-list">
+            <li class="task-item">
+                <input type="checkbox" id="p1-t1">
+                <div class="task-content">
+                    <label for="p1-t1" class="task-name">Injeção de Dependência e Inversão de Controle (IoC)</label>
+                    <span class="task-desc">Instrua a IA a criar módulos desacoplados no NestJS. Entenda por que não instanciar classes manualmente para permitir testes unitários mockados.</span>
+                </div>
+            </li>
+            <li class="task-item">
+                <input type="checkbox" id="p1-t2">
+                <div class="task-content">
+                    <label for="p1-t2" class="task-name">DTOs (Data Transfer Objects) e Validação Estrita</label>
+                    <span class="task-desc">Especifique validações de payload de entrada usando class-validator (NestJS) ou Pydantic (FastAPI). Isole as regras de input da camada de negócio.</span>
+                </div>
+            </li>
+            <li class="task-item">
+                <input type="checkbox" id="p1-t3">
+                <div class="task-content">
+                    <label for="p1-t3" class="task-name">Middlewares, Guards e Interceptors Globais</label>
+                    <span class="task-desc">Peça o desenho de um fluxo de ciclo de vida de requisição: tratamento global de exceções, interceptação de logs e guards de RBAC (Role-Based Access Control).</span>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="phase">
+        <div class="phase-title">
+            <span>Fase 2: Banco de Dados Avançado &amp; Resiliência</span>
+            <span class="badge">PostgreSQL &amp; Redis</span>
+        </div>
+        <ul class="task-list">
+            <li class="task-item">
+                <input type="checkbox" id="p2-t1">
+                <div class="task-content">
+                    <label for="p2-t1" class="task-name">Estratégias de Indexação e Query Optimization</label>
+                    <span class="task-desc">Crie tabelas volumosas de mentira e use a IA para analisar comandos EXPLAIN ANALYZE. Aprenda onde aplicar índices B-Tree, GIN ou parciais.</span>
+                </div>
+            </li>
+            <li class="task-item">
+                <input type="checkbox" id="p2-t2">
+                <div class="task-content">
+                    <label for="p2-t2" class="task-name">Transações ACID Complexas e Locks de Concorrência</label>
+                    <span class="task-desc">Escreva especificações onde duas requisições tentam atualizar o mesmo saldo/estoque simultaneamente. Implemente Pessimistic/Optimistic Locking.</span>
+                </div>
+            </li>
+            <li class="task-item">
+                <input type="checkbox" id="p2-t3">
+                <div class="task-content">
+                    <label for="p2-t3" class="task-name">Caching Avançado e Cache Invalidation com Redis</label>
+                    <span class="task-desc">Saia do óbvio. Projete um padrão de Cache-Aside estruturado com TTL dinâmico e invalidação baseada em eventos de mutação no banco principal.</span>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="phase">
+        <div class="phase-title">
+            <span>Fase 3: Sistemas Distribuídos e Mensageria</span>
+            <span class="badge">RabbitMQ / Kafka</span>
+        </div>
+        <ul class="task-list">
+            <li class="task-item">
+                <input type="checkbox" id="p3-t1">
+                <div class="task-content">
+                    <label for="p3-t1" class="task-name">Arquitetura Baseada em Eventos (Event-Driven)</label>
+                    <span class="task-desc">Separe sistemas: um microsserviço recebe uma compra, joga na fila, e outro processa o pagamento de forma totalmente assíncrona.</span>
+                </div>
+            </li>
+            <li class="task-item">
+                <input type="checkbox" id="p3-t2">
+                <div class="task-content">
+                    <label for="p3-t2" class="task-name">Garantias de Entrega e Idempotência</label>
+                    <span class="task-desc">Especifique cenários de falha de rede. Use ID de idempotência no consumidor para garantir que o mesmo evento disparado duas vezes não duplique ações.</span>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="phase">
+        <div class="phase-title">
+            <span>Fase 4: DevOps, Containers &amp; Automação CI/CD</span>
+            <span class="badge">Docker &amp; Actions</span>
+        </div>
+        <ul class="task-list">
+            <li class="task-item">
+                <input type="checkbox" id="p4-t1">
+                <div class="task-content">
+                    <label for="p4-t1" class="task-name">Multi-stage Dockerfiles Otimizados</label>
+                    <span class="task-desc">Instrua o Claude Code a gerar Dockerfiles usando builds de múltiplos estágios para reduzir drasticamente o tamanho das imagens de produção (distroless/alpine).</span>
+                </div>
+            </li>
+            <li class="task-item">
+                <input type="checkbox" id="p4-t2">
+                <div class="task-content">
+                    <label for="p4-t2" class="task-name">Pipelines de CI/CD Autocorretores</label>
+                    <span class="task-desc">Crie um arquivo do GitHub Actions que rode linters, testes de integração e análise de vulnerabilidades. Integre o Claude Code via CLI para ler falhas desse pipeline.</span>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <script>
+        // Sistema simples de persistência do progresso do Roadmap
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        
+        checkboxes.forEach(cb => {
+            // Carregar estado salvo
+            const savedState = localStorage.getItem(cb.id);
+            if (savedState === 'true') cb.checked = true;
+
+            // Ouvir mudanças
+            cb.addEventListener('change', (e) => {
+                localStorage.setItem(cb.id, e.target.checked);
+            });
+        });
+    </script>
+</body>
+</html>

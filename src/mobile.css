@@ -1124,8 +1124,15 @@ html.glassmorphism .barra-inferior {
 
   /* ── TABELA DE LIGA COMPLETA NA TELA (11 colunas em 360px+) ── */
   .tabela-liga-wrap {
-    margin: 0 -0.25rem;
+    margin: 0;
     overflow-x: auto;
+  }
+  /* Bordas separadas: com border-collapse a faixa de zona (border-left da 1ª célula) fica metade
+     fora da tabela e o contêiner com rolagem a corta — as zonas de classificação sumiam no mobile. */
+  .tabela-liga,
+  .tabela-compacta {
+    border-collapse: separate;
+    border-spacing: 0;
   }
   .tabela-liga {
     width: 100%;

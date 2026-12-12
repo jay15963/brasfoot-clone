@@ -54,11 +54,12 @@ export function Tabela() {
 
   const liga = ligas.find((l) => l.id === selectedLigaId) || ligasOrdenadas[0];
 
-  if (!liga) return <div className="card">Nenhuma liga encontrada.</div>;
-
+  // Hook antes do return antecipado: senão a ordem dos hooks muda quando as ligas terminam de carregar.
   const poolTimes = useMemo(() => {
-    return liga.competicaoSelecoes ? selecoes : times;
+    return liga?.competicaoSelecoes ? selecoes : times;
   }, [liga, times, selecoes]);
+
+  if (!liga) return <div className="card">Nenhuma liga encontrada.</div>;
 
   const zonas = liga.zonasClassificacao ?? [];
 
